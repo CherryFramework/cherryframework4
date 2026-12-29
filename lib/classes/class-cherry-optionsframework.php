@@ -55,7 +55,7 @@ if ( !class_exists( 'Cherry_Options_Framework' ) ) {
 			// This gets the theme name from the stylesheet (lowercase and without spaces)
 			$themename                     = get_option( 'stylesheet' );
 			$this->themename               = preg_replace("/\W/", "_", strtolower($themename) );
-			$cherry_options_settings       = get_option('cherry-options');
+			$cherry_options_settings       = get_option('cherry-options', array());
 			$cherry_options_settings['id'] = $this->themename;
 
 			update_option('cherry-options', $cherry_options_settings);
@@ -105,7 +105,7 @@ if ( !class_exists( 'Cherry_Options_Framework' ) ) {
 			}
 
 			$cherry_options_settings = get_option( 'cherry-options' );
-			( false == get_option($cherry_options_settings['id']) ) ? $is_options = false : $is_options = true;
+			$is_options = ! empty( $cherry_options_settings['id'] ) && (bool) get_option( $cherry_options_settings['id'] );
 
 			self::$is_db_options_exist = $is_options;
 

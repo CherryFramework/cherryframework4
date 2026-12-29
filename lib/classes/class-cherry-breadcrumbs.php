@@ -403,7 +403,7 @@ if ( ! class_exists( 'cherry_breadcrumbs' ) ) {
 		 * @param string $url    item URL
 		 * @param string $class  item CSS class
 		 */
-		public function _add_item( $format = 'link_format', $label, $url = '', $class = '' ) {
+		public function _add_item( $format = 'link_format', $label = '', $url = '', $class = '' ) {
 
 			$title = esc_attr( wp_strip_all_tags( $label ) );
 			$css   = ( 'target_format' == $format ) ? 'target' : 'link';

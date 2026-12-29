@@ -131,7 +131,7 @@ abstract class aCssParserPlugin
 	 * @param array $configuration Plugin configuration [optional]
 	 * @return void
 	 */
-	public function __construct(CssParser $parser, array $configuration = null)
+	public function __construct(CssParser $parser, ?array $configuration = null)
 		{
 		$this->configuration	= $configuration;
 		$this->parser			= $parser;
@@ -1434,7 +1434,7 @@ class CssParser
 	 * @param array $plugins Plugin configuration [optional]
 	 * @return void
 	 */
-	public function __construct($source = null, array $plugins = null)
+	public function __construct($source = null, ?array $plugins = null)
 		{
 		$plugins = array_merge(array
 			(
@@ -1957,7 +1957,7 @@ class CssMinifier
 	 * @param array $plugins Plugin configuration [optional]
 	 * @return void
 	 */
-	public function __construct($source = null, array $filters = null, array $plugins = null)
+	public function __construct($source = null, ?array $filters = null, ?array $plugins = null)
 		{
 		$filters = array_merge(array
 			(
@@ -2219,8 +2219,9 @@ class CssMin
 		{
 		// Create the class index for autoloading or including
 		$paths = array(dirname(__FILE__));
-		while (list($i, $path) = each($paths))
+		for ($i = 0; isset($paths[$i]); ++$i)
 			{
+			$path = $paths[$i];
 			$subDirectorys = glob($path . "*", GLOB_MARK | GLOB_ONLYDIR | GLOB_NOSORT);
 			if (is_array($subDirectorys))
 				{
@@ -2266,7 +2267,7 @@ class CssMin
 	 * @param array $plugins Plugin configuration [optional]
 	 * @return string Minified CSS
 	 */
-	public static function minify($source, array $filters = null, array $plugins = null)
+	public static function minify($source, ?array $filters = null, ?array $plugins = null)
 		{
 		self::$errors = array();
 		$minifier = new CssMinifier($source, $filters, $plugins);
@@ -2279,7 +2280,7 @@ class CssMin
 	 * @param array $plugins Plugin configuration [optional]
 	 * @return array Array of aCssToken
 	 */
-	public static function parse($source, array $plugins = null)
+	public static function parse($source, ?array $plugins = null)
 		{
 		self::$errors = array();
 		$parser = new CssParser($source, $plugins);
@@ -2293,7 +2294,7 @@ class CssMin
 	 */
 	public static function setVerbose($to)
 		{
-		self::$isVerbose = (boolean) $to;
+		self::$isVerbose = (bool) $to;
 		return self::$isVerbose;
 		}
 	/**
