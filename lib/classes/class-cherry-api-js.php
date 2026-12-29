@@ -93,7 +93,7 @@ if ( !class_exists( 'Cherry_Api_Js' ) ) {
 		public function localize_script() {
 			wp_localize_script( 'cherry-api', 'wp_load_style', $this->get_include_style() );
 			wp_localize_script( 'cherry-api', 'wp_load_script', $this->get_include_script() );
-			wp_localize_script( 'cherry-api', 'cherry_ajax', wp_create_nonce('cherry_ajax_nonce') );
+			wp_add_inline_script( 'cherry-api', 'var cherry_ajax = ' . wp_json_encode( wp_create_nonce( 'cherry_ajax_nonce' ) ) . ';', 'before' );
 		}
 
 		/**

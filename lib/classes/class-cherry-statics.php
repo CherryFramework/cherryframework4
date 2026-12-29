@@ -222,8 +222,8 @@ class Cherry_Statics {
 
 		if ( isset( $static['callback'] ) && is_callable( $static['callback'] ) ) {
 			$callback = $static['callback'];
-		} elseif ( is_callable( array( 'self', $id ) ) ) {
-			$callback = array( 'self', $id );
+		} elseif ( is_callable( array( __CLASS__, $id ) ) ) {
+			$callback = array( __CLASS__, $id );
 		} else {
 			return;
 		}
@@ -246,7 +246,7 @@ class Cherry_Statics {
 			$cherry_registered_statics[ $id ] = $static;
 
 			// Sort an array with a user-defined comparison function and maintain index association.
-			uasort( $cherry_registered_statics, array( 'self', 'compare' ) );
+			uasort( $cherry_registered_statics, array( __CLASS__, 'compare' ) );
 		}
 	}
 
@@ -303,7 +303,7 @@ class Cherry_Statics {
 
 		// Get statics from options.
 		$theme_options = get_option( 'cherry-options' );
-		$args          = get_option( $theme_options['id'] . '_statics' );
+		$args          = ! empty( $theme_options['id'] ) ? get_option( $theme_options['id'] . '_statics' ) : false;
 
 		/**
 		 * Filter a current saved static settings.
@@ -431,7 +431,7 @@ class Cherry_Statics {
 				'col-lg',
 			), $id );
 
-			array_walk( $cols, array( 'self', 'prepare_column_class' ), $options );
+			array_walk( $cols, array( __CLASS__, 'prepare_column_class' ), $options );
 
 			// Prepare a column CSS classes.
 			$cols_class = join( ' ', $cols );

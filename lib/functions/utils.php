@@ -334,7 +334,7 @@ function cherry_prepare_color_mod( $color, $percent = 0 ) {
 	$is_rgb  = ( false !== strpos( $color, 'rgb' ) && false === $is_rgba ) ? true : false;
 	$is_hex  = ( false === $is_rgba && false === $is_rgb ) ? true : false;
 
-	$percent = round( (double)$percent / 100, 4 );
+	$percent = round( (float)$percent / 100, 4 );
 
 	if ( $is_hex && '#' == $color[0] ) {
 		$color = substr( $color, 1 );
@@ -813,7 +813,7 @@ function cherry_prepare_box_item( &$item, $key, $data ) {
  * @param  double $percent
  * @return double            Size.
  */
-function cherry_typography_size( $size, $operation = ' ', $func = 'round', $percent ) {
+function cherry_typography_size( $size, $operation = ' ', $func = 'round', $percent = 0 ) {
 
 	if ( ! $size ) {
 		return false;
@@ -821,10 +821,10 @@ function cherry_typography_size( $size, $operation = ' ', $func = 'round', $perc
 
 	switch( $operation ) {
 		case 'multiple':
-			$size = (double)$size * (double)$percent;
+			$size = (float)$size * (float)$percent;
 			break;
 		case 'addition':
-			$size = (double)$size + (double)$percent;
+			$size = (float)$size + (float)$percent;
 			break;
 	}
 

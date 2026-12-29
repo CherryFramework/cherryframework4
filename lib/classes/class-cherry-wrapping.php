@@ -54,6 +54,8 @@ function cherry_template_base() {
  * @since   4.0.0
  */
 class Cherry_Wrapping {
+	public $slug;
+	public $templates;
 
 	/**
 	 * Stores the full path to the main template file.
